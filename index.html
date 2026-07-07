@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte Semanal — Equipo INCAE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --green-dark: #0F6E56;
+    --blue: #378ADD;
+    --blue-light: #EBF4FF;
+    --amber: #EF9F27;
+    --amber-light: #FEF3DC;
+    --red: #E24B4A;
+    --red-light: #FDECEC;
+    --gray-50: #F8F8F6;
+    --gray-100: #F0F0ED;
+    --gray-200: #E4E4E0;
+    --gray-400: #A8A89E;
+    --gray-600: #6B6B63;
+    --gray-900: #1A1A16;
+    --font: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    background: var(--gray-50);
+    color: var(--gray-900);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+  .header {
+    background: var(--gray-900);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .header-logo {
+    width: 36px; height: 36px;
+    background: var(--green);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .header-title { color: #fff; font-size: 15px; font-weight: 500; }
+  .header-sub { color: var(--gray-400); font-size: 12px; margin-top: 1px; }
+  .week-chip {
+    margin-left: auto;
+    background: rgba(255,255,255,.08);
+    color: var(--gray-400);
+    font-size: 12px;
+    font-family: var(--mono);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .container { max-width: 620px; margin: 0 auto; padding: 24px 16px; }
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--gray-400);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .card-title::before {
+    content: '';
+    display: block;
+    width: 3px; height: 14px;
+    border-radius: 2px;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  label.lbl {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+  }
+  label.lbl .req { color: var(--red); margin-left: 2px; }
+  input[type=text], input[type=date], select, textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--font);
+    background: var(--gray-50);
+    color: var(--gray-900);
+    transition: border .15s, box-shadow .15s;
+    outline: none;
+  }
+  input[type=text]:focus, input[type=date]:focus, select:focus, textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(29,158,117,.12);
+    background: #fff;
+  }
+  textarea { resize: vertical; min-height: 70px; line-height: 1.55; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .p-item {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 10px;
+    transition: border-color .15s;
+  }
+  .p-item:focus-within { border-color: var(--green); }
+  .p-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .p-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    font-size: 11px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .p-del {
+    margin-left: auto;
+    background: none; border: none; cursor: pointer;
+    color: var(--gray-400); font-size: 18px; line-height: 1;
+    padding: 2px 4px; border-radius: 4px;
+    transition: color .1s, background .1s;
+  }
+  .p-del:hover { color: var(--red); background: var(--red-light); }
+  .pct-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+  .pct-label { font-size: 12px; color: var(--gray-600); }
+  .pct-val {
+    font-family: var(--mono); font-size: 12px; font-weight: 500;
+    padding: 2px 8px; border-radius: 20px;
+    background: #fff; border: 1px solid var(--gray-200);
+    color: var(--gray-900); min-width: 44px; text-align: center;
+  }
+  input[type=range] {
+    width: 100%; height: 4px;
+    -webkit-appearance: none; appearance: none;
+    background: var(--gray-200); border-radius: 2px; cursor: pointer;
+    margin-bottom: 6px;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    cursor: pointer;
+  }
+  .pct-bar-track {
+    width: 100%; height: 6px;
+    background: var(--gray-100); border-radius: 3px; overflow: hidden;
+  }
+  .pct-bar-fill { height: 100%; border-radius: 3px; transition: width .15s; }
+  .add-btn {
+    width: 100%; padding: 10px;
+    border: 1.5px dashed var(--gray-200);
+    border-radius: var(--radius); background: none; cursor: pointer;
+    font-size: 13px; color: var(--gray-600); font-family: var(--font);
+    margin-top: 4px; transition: border-color .15s, background .15s;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .add-btn:hover { border-color: var(--green); background: var(--green-light); color: var(--green-dark); }
+  .total-box {
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: var(--radius); padding: 12px 14px; margin-top: 12px;
+  }
+  .total-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .total-head span { font-size: 12px; color: var(--gray-600); font-weight: 500; }
+  .total-num { font-family: var(--mono); font-size: 13px; font-weight: 500; }
+  .stack-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 1px; margin-bottom: 8px; }
+  .stack-seg { height: 100%; transition: flex .2s; }
+  .stack-legend { display: flex; flex-wrap: wrap; gap: 8px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--gray-600); }
+  .legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+  .total-warn { font-size: 12px; color: var(--red); margin-top: 6px; display: none; }
+  .total-hint { font-size: 12px; color: var(--gray-400); margin-top: 6px; display: none; }
+  .wl-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+  .wl-pill {
+    padding: 7px 14px; border-radius: 20px; font-size: 13px;
+    cursor: pointer; border: 1px solid var(--gray-200);
+    background: #fff; color: var(--gray-600); font-family: var(--font);
+    transition: all .12s;
+  }
+  .wl-pill:hover { border-color: var(--gray-400); }
+  .wl-pill.wl-sel { background: var(--green-light); border-color: var(--green); color: var(--green-dark); font-weight: 500; }
+  .likert-btns { display: flex; gap: 8px; }
+  .likert-btn {
+    flex: 1; padding: 11px 0;
+    border-radius: 8px; border: 1px solid var(--gray-200);
+    background: #fff; font-family: var(--mono); font-size: 15px;
+    color: var(--gray-600); cursor: pointer; transition: all .12s;
+  }
+  .likert-btn:hover { border-color: var(--gray-400); }
+  .likert-btn.sel { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+  .likert-anchors { display: flex; justify-content: space-between; font-size: 11px; color: var(--gray-400); margin-top: 6px; }
+  .likert-sel { font-size: 12px; color: var(--green-dark); font-weight: 500; margin-top: 4px; text-align: center; min-height: 17px; }
+  .submit-wrap { margin-top: 6px; }
+  .submit-btn {
+    width: 100%; padding: 14px;
+    background: var(--green); color: #fff;
+    border: none; border-radius: var(--radius);
+    font-size: 15px; font-weight: 600; font-family: var(--font);
+    cursor: pointer; transition: background .15s, transform .1s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .submit-btn:hover { background: var(--green-dark); }
+  .submit-btn:active { transform: scale(.99); }
+  .submit-btn:disabled { background: var(--gray-200); color: var(--gray-400); cursor: not-allowed; transform: none; }
+  .submit-btn.over { background: var(--red); }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--gray-900); color: #fff;
+    padding: 12px 22px; border-radius: 100px;
+    font-size: 14px; font-weight: 500;
+    box-shadow: 0 4px 20px rgba(0,0,0,.2);
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+    opacity: 0; z-index: 100; white-space: nowrap;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  .toast.toast-ok { background: var(--green-dark); }
+  .toast.toast-err { background: var(--red); }
+  .spinner {
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .6s linear infinite;
+    display: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">📋</div>
+  <div>
+    <div class="header-title">Reporte Semanal</div>
+    <div class="header-sub">Gestión del Equipo — INCAE</div>
+  </div>
+  <div class="week-chip" id="week-chip">—</div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <div class="card-title">¿Quién reporta?</div>
+    <div class="row2" style="margin-bottom:14px">
+      <div class="field">
+        <label class="lbl">Nombre <span class="req">*</span></label>
+        <input type="text" id="fname" placeholder="Tu nombre completo">
+      </div>
+      <div class="field">
+        <label class="lbl">Semana que termina <span class="req">*</span></label>
+        <input type="date" id="fweek" onchange="updateWeekChip()">
+      </div>
+    </div>
+    <div class="field">
+      <label class="lbl">Área <span class="req">*</span></label>
+      <select id="farea">
+        <option value="">Seleccionar…</option>
+        <option>CLACDS</option>
+        <option>Impacto y Sostenibilidad</option>
+        <option>Dirección Administrativa</option>
+        <option>ILGIS</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Prioridades esta semana</div>
+    <div id="plist"></div>
+    <button class="add-btn" onclick="addPriority()">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Agregar prioridad
+    </button>
+    <div class="total-box">
+      <div class="total-head">
+        <span>Distribución del tiempo</span>
+        <span class="total-num" id="total-num">0%</span>
+      </div>
+      <div class="stack-bar" id="stack-bar"></div>
+      <div class="stack-legend" id="stack-legend"></div>
+      <div class="total-hint" id="total-hint"></div>
+      <div class="total-warn" id="total-warn">⚠ El total supera el 100% — ajusta los porcentajes.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Estado de la semana</div>
+    <div class="field">
+      <label class="lbl">Carga de trabajo percibida <span class="req">*</span></label>
+      <div class="wl-pills" id="wl-pills">
+        <button class="wl-pill" onclick="selWL(this,'Muy baja')">😴 Muy baja</button>
+        <button class="wl-pill" onclick="selWL(this,'Baja')">😌 Baja</button>
+        <button class="wl-pill" onclick="selWL(this,'Normal')">👍 Normal</button>
+        <button class="wl-pill" onclick="selWL(this,'Alta')">🔥 Alta</button>
+        <button class="wl-pill" onclick="selWL(this,'Muy alta')">🚨 Muy alta</button>
+      </div>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <label class="lbl">Nivel de energía en la semana <span class="req">*</span></label>
+      <div class="likert-btns" id="likert-btns">
+        <button class="likert-btn" onclick="selEnergy(1)">1</button>
+        <button class="likert-btn" onclick="selEnergy(2)">2</button>
+        <button class="likert-btn" onclick="selEnergy(3)">3</button>
+        <button class="likert-btn" onclick="selEnergy(4)">4</button>
+        <button class="likert-btn" onclick="selEnergy(5)">5</button>
+      </div>
+      <div class="likert-anchors"><span>🪫 Muy baja</span><span>Muy alta 🔋</span></div>
+      <div class="likert-sel" id="energy-label"></div>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label class="lbl">Comentario libre</label>
+      <textarea id="fcomment" placeholder="Logros, bloqueos, apoyo que necesitas esta semana…"></textarea>
+    </div>
+  </div>
+
+  <div class="submit-wrap">
+    <button class="submit-btn" id="submit-btn" onclick="submitForm()">
+      <div class="spinner" id="spinner"></div>
+      <span id="submit-label">Enviar reporte</span>
+    </button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxJjKTaoJrS7_KMbVg1x71Nw5PbVs5X15n8KUrXbcGDGh4VGsb9VmPO_jBkW_62AUyrrA/exec';
+const LOCAL_KEY = 'incae_weekly_v1';
+const DRAFT_KEY = 'incae_weekly_draft_v1';
+const PROFILE_KEY = 'incae_weekly_profile_v1';
+const COLORS = ['#378ADD','#1D9E75','#BA7517','#D4537E','#7F77DD','#D85A30','#639922'];
+const COLORS_L = ['#B5D4F4','#9FE1CB','#FAC775','#F4C0D1','#CECBF6','#F5C4B3','#C0DD97'];
+const ENERGY_LABELS = { 1:'Muy baja', 2:'Baja', 3:'Media', 4:'Alta', 5:'Muy alta' };
+let records = [];
+let selectedWL = '';
+let selectedEnergy = 0;
+let pCount = 0;
+
+function init() {
+  try { const s = localStorage.getItem(LOCAL_KEY); if (s) records = JSON.parse(s); } catch(e) {}
+  const today = new Date();
+  const dow = today.getDay();
+  const fri = new Date(today);
+  fri.setDate(today.getDate() + (dow === 5 ? 0 : dow === 6 ? 6 : 5 - dow));
+  document.getElementById('fweek').value = fri.toISOString().split('T')[0];
+  updateWeekChip();
+
+  const restored = restoreDraft();
+  if (!restored) {
+    // Prellenar nombre y área de la última vez
+    try {
+      const prof = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+      if (prof) {
+        if (prof.name) document.getElementById('fname').value = prof.name;
+        if (prof.area) document.getElementById('farea').value = prof.area;
+      }
+    } catch(e) {}
+    addPriority();
+  }
+
+  // Autoguardado de borrador mientras se escribe
+  document.addEventListener('input', scheduleDraft);
+}
+
+function saveLocal() {
+  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(records)); } catch(e) {}
+}
+
+/* ---------- Borrador ---------- */
+let draftTimer;
+function scheduleDraft() { clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 400); }
+
+function collectState() {
+  return {
+    name: document.getElementById('fname').value,
+    week: document.getElementById('fweek').value,
+    area: document.getElementById('farea').value,
+    workload: selectedWL,
+    energy: selectedEnergy,
+    comment: document.getElementById('fcomment').value,
+    priorities: [...document.querySelectorAll('#plist .p-item')].map(item => ({
+      text: item.querySelector('input[type=text]').value,
+      pct: parseInt(item.querySelector('input[type=range]').value)
+    }))
+  };
+}
+
+function saveDraft() {
+  try {
+    const st = collectState();
+    const hasContent = st.comment.trim() || st.priorities.some(p => p.text.trim());
+    if (hasContent) localStorage.setItem(DRAFT_KEY, JSON.stringify(st));
+  } catch(e) {}
+}
+
+function restoreDraft() {
+  try {
+    const st = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    if (!st) return false;
+    if (st.name) document.getElementById('fname').value = st.name;
+    if (st.week) { document.getElementById('fweek').value = st.week; updateWeekChip(); }
+    if (st.area) document.getElementById('farea').value = st.area;
+    if (st.comment) document.getElementById('fcomment').value = st.comment;
+    if (st.workload) {
+      document.querySelectorAll('.wl-pill').forEach(b => {
+        if (b.textContent.includes(st.workload)) selWL(b, st.workload);
+      });
+    }
+    if (st.energy) selEnergy(st.energy);
+    (st.priorities && st.priorities.length ? st.priorities : [{text:'',pct:20}])
+      .forEach(p => addPriority(p.text, p.pct));
+    showToast('📝 Borrador restaurado', 'ok');
+    return true;
+  } catch(e) { return false; }
+}
+
+function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch(e) {} }
+
+/* ---------- UI básica ---------- */
+function updateWeekChip() {
+  const v = document.getElementById('fweek').value;
+  if (!v) return;
+  const d = new Date(v + 'T12:00:00');
+  document.getElementById('week-chip').textContent =
+    d.toLocaleDateString('es-CR', {day:'2-digit', month:'short', year:'numeric'});
+}
+
+function addPriority(txt = '', pct = 20) {
+  pCount++;
+  const id = 'p' + pCount;
+  const ci = document.querySelectorAll('.p-item').length % COLORS.length;
+  const color = COLORS[ci], colorL = COLORS_L[ci];
+  const div = document.createElement('div');
+  div.className = 'p-item'; div.id = id;
+  div.dataset.color = color; div.dataset.colorl = colorL;
+  div.innerHTML = `
+    <div class="p-top">
+      <div class="p-num" id="pnum_${id}" style="background:${colorL};color:${color}">1</div>
+      <input type="text" placeholder="Describe la prioridad…"
+        style="flex:1;margin:0;background:#fff" oninput="updateTotal()">
+      <button class="p-del" onclick="delPriority('${id}')" aria-label="Eliminar">✕</button>
+    </div>
+    <div class="pct-row">
+      <span class="pct-label">% del tiempo dedicado</span>
+      <span class="pct-val" id="pv_${id}">${pct}%</span>
+    </div>
+    <input type="range" min="5" max="100" step="5" value="${pct}"
+      style="accent-color:${color}"
+      oninput="document.getElementById('pv_${id}').textContent=this.value+'%';
+               document.getElementById('pf_${id}').style.width=this.value+'%';
+               updateTotal()">
+    <div class="pct-bar-track">
+      <div class="pct-bar-fill" id="pf_${id}" style="width:${pct}%;background:${color}"></div>
+    </div>`;
+  div.querySelector('input[type=text]').value = txt;
+  document.getElementById('plist').appendChild(div);
+  renumber(); updateTotal();
+}
+
+function delPriority(id) {
+  document.getElementById(id)?.remove();
+  renumber(); updateTotal(); scheduleDraft();
+}
+
+function renumber() {
+  document.querySelectorAll('.p-item').forEach((el, i) => {
+    el.querySelector('[id^=pnum_]').textContent = i + 1;
+  });
+}
+
+function updateTotal() {
+  const items = document.querySelectorAll('.p-item');
+  let total = 0; const segs = [];
+  items.forEach(item => {
+    const pct = parseInt(item.querySelector('input[type=range]').value);
+    total += pct;
+    const txt = item.querySelector('input[type=text]').value || 'Sin título';
+    segs.push({ pct, color: item.dataset.color, colorL: item.dataset.colorl, txt });
+  });
+  document.getElementById('total-num').textContent = total + '%';
+  document.getElementById('total-warn').style.display = total > 100 ? 'block' : 'none';
+  const hint = document.getElementById('total-hint');
+  if (total > 0 && total < 100) {
+    hint.style.display = 'block';
+    hint.textContent = 'Te queda ' + (100 - total) + '% por asignar.';
+  } else { hint.style.display = 'none'; }
+  const bar = document.getElementById('stack-bar'); bar.innerHTML = '';
+  const leg = document.getElementById('stack-legend'); leg.innerHTML = '';
+  segs.forEach(s => {
+    const w = Math.round((s.pct / Math.max(total, 100)) * 100);
+    const seg = document.createElement('div');
+    seg.className = 'stack-seg';
+    seg.style.cssText = `flex:0 0 ${w}%;background:${s.color}`;
+    bar.appendChild(seg);
+    const li = document.createElement('div');
+    li.className = 'legend-item';
+    const dot = document.createElement('span');
+    dot.className = 'legend-dot'; dot.style.background = s.color;
+    li.appendChild(dot);
+    li.appendChild(document.createTextNode(s.txt.slice(0,24)+(s.txt.length>24?'…':'')+' '));
+    const b = document.createElement('strong'); b.textContent = s.pct+'%';
+    li.appendChild(b);
+    leg.appendChild(li);
+  });
+  document.getElementById('submit-btn').classList.toggle('over', total > 100);
+}
+
+/* ---------- Estado de la semana ---------- */
+function selWL(btn, val) {
+  document.querySelectorAll('.wl-pill').forEach(b => b.classList.remove('wl-sel'));
+  selectedWL = val; btn.classList.add('wl-sel');
+  scheduleDraft();
+}
+
+function selEnergy(n) {
+  selectedEnergy = n;
+  document.querySelectorAll('.likert-btn').forEach((b, i) => {
+    b.classList.toggle('sel', i + 1 === n);
+  });
+  document.getElementById('energy-label').textContent = n + ' — ' + ENERGY_LABELS[n];
+  scheduleDraft();
+}
+
+/* ---------- Envío ---------- */
+async function submitForm() {
+  const name = document.getElementById('fname').value.trim();
+  const week = document.getElementById('fweek').value;
+  const area = document.getElementById('farea').value;
+  if (!name) { showToast('Por favor escribe tu nombre.', 'err'); return; }
+  if (!week) { showToast('Selecciona la semana.', 'err'); return; }
+  if (!area) { showToast('Selecciona tu área.', 'err'); return; }
+  const priorities = [];
+  document.querySelectorAll('#plist .p-item').forEach(item => {
+    const txt = item.querySelector('input[type=text]').value.trim();
+    const pct = parseInt(item.querySelector('input[type=range]').value);
+    if (txt) priorities.push({ text: txt, pct });
+  });
+  if (!priorities.length) { showToast('Agrega al menos una prioridad.', 'err'); return; }
+  const total = priorities.reduce((s, p) => s + p.pct, 0);
+  if (total > 100) { showToast('El total de tiempo supera el 100%.', 'err'); return; }
+  if (!selectedWL) { showToast('Indica tu carga de trabajo percibida.', 'err'); return; }
+  if (!selectedEnergy) { showToast('Indica tu nivel de energía (1 a 5).', 'err'); return; }
+  const payload = {
+    name, week, area,
+    workload: selectedWL,
+    energy: selectedEnergy,
+    energyLabel: ENERGY_LABELS[selectedEnergy],
+    comment: document.getElementById('fcomment').value.trim(),
+    priorities,
+    submitted: new Date().toISOString()
+  };
+  const btn = document.getElementById('submit-btn');
+  const lbl = document.getElementById('submit-label');
+  const sp = document.getElementById('spinner');
+  btn.disabled = true; sp.style.display = 'block'; lbl.textContent = 'Enviando…';
+  try {
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    records.push({ ...payload, id: Date.now() });
+    saveLocal();
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify({ name, area })); } catch(e) {}
+    clearDraft();
+    showToast('✓ Reporte enviado correctamente', 'ok');
+    resetForm();
+  } catch (err) {
+    showToast('Error de conexión. Tu borrador quedó guardado — intenta de nuevo.', 'err');
+    saveDraft();
+  } finally {
+    btn.disabled = false; sp.style.display = 'none'; lbl.textContent = 'Enviar reporte';
+  }
+}
+
+function resetForm() {
+  document.getElementById('fname').value = '';
+  document.getElementById('farea').value = '';
+  document.getElementById('fcomment').value = '';
+  document.getElementById('plist').innerHTML = '';
+  selectedWL = ''; selectedEnergy = 0; pCount = 0;
+  document.querySelectorAll('.wl-pill').forEach(b => b.classList.remove('wl-sel'));
+  document.querySelectorAll('.likert-btn').forEach(b => b.classList.remove('sel'));
+  document.getElementById('energy-label').textContent = '';
+  addPriority();
+}
+
+let toastTimer;
+function showToast(msg, type = 'ok') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show toast-' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.classList.remove('show'); }, 3500);
+}
+
+init();
+</script>
+</body>
+</html>
